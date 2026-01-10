@@ -5,153 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menú El Gordo Cilindrón</title>
     <style>
-        /* Estilos generales inspirados en la imagen premium */
-        body { 
-            background-color: #0a0a0a; 
-            color: #ffffff; 
-            font-family: 'Georgia', serif; /* Tipografía más elegante para restaurante */
-            margin: 0; 
-            padding: 0;
-            display: flex;
-            justify-content: center;
-        }
-
-        .contenedor { 
-            max-width: 450px; 
-            width: 100%;
-            background: #111111;
-            min-height: 100vh;
-            box-shadow: 0 0 50px rgba(0,0,0,0.8);
-            position: relative;
-            padding-bottom: 40px;
-        }
-
-        /* Imagen de cabecera con efecto degradado */
-        .hero-image {
-            width: 100%;
-            height: 250px;
-            background-image: linear-gradient(to bottom, rgba(0,0,0,0) 60%, #111111 100%), 
-                              url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
-            background-size: cover;
-            background-position: center;
-        }
-
-        .contenido {
-            padding: 0 30px;
-            text-align: center;
-            margin-top: -20px;
-        }
-
-        h1 { 
-            color: #d4af37; 
-            font-size: 32px; 
-            margin: 0; 
-            text-transform: uppercase; 
-            letter-spacing: 3px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
+        body { background-color: #0a0a0a; color: #ffffff; font-family: 'Georgia', serif; margin: 0; padding: 0; display: flex; justify-content: center; }
+        .contenedor { max-width: 450px; width: 100%; background: #111111; min-height: 100vh; box-shadow: 0 0 50px rgba(0,0,0,0.8); position: relative; padding-bottom: 30px; }
+        .hero-image { width: 100%; height: 250px; background-image: linear-gradient(to bottom, rgba(0,0,0,0) 60%, #111111 100%), url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center; }
+        .contenido { padding: 0 30px; text-align: center; margin-top: -20px; }
+        h1 { color: #d4af37; font-size: 32px; margin: 0; text-transform: uppercase; letter-spacing: 3px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
         .fecha { color: #888; font-size: 13px; margin-bottom: 30px; font-style: italic; }
-
-        /* Estilo de las secciones de platos */
         .seccion { margin-bottom: 30px; }
-        
-        .seccion-titulo {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 15px;
-        }
-
+        .seccion-titulo { display: flex; align-items: center; justify-content: center; margin-bottom: 15px; }
         .linea { flex-grow: 1; height: 1px; background: #333; }
-        .titulo-texto { 
-            padding: 0 15px; 
-            color: #d4af37; 
-            font-size: 14px; 
-            letter-spacing: 2px; 
-            font-weight: bold;
-        }
-
-        .plato-nombre { 
-            font-size: 19px; 
-            color: #f0f0f0; 
-            margin: 8px 0; 
-            font-weight: 500;
-        }
-
-        /* Precio resaltado */
-        .precio-caja {
-            margin: 40px 0 20px 0;
-            border-top: 1px double #d4af37;
-            border-bottom: 1px double #d4af37;
-            padding: 15px 0;
-        }
-
-        .precio-valor { 
-            font-size: 42px; 
-            color: #d4af37; 
-            font-weight: bold;
-        }
-
-        .estado-chip {
-            color: #00ff88;
-            font-size: 12px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        /* Botón de acción */
-        .btn-whatsapp { 
-            display: block; 
-            background-color: #d4af37; /* Color dorado para el botón */
-            color: #000; 
-            padding: 18px; 
-            text-decoration: none; 
-            border-radius: 5px; 
-            margin-top: 30px; 
-            font-weight: bold;
-            font-size: 16px;
-            text-transform: uppercase;
-            transition: 0.3s;
-        }
+        .titulo-texto { padding: 0 15px; color: #d4af37; font-size: 14px; letter-spacing: 2px; font-weight: bold; }
+        .plato-nombre { font-size: 18px; color: #f0f0f0; margin: 8px 0; font-weight: 500; }
+        .precio-caja { margin: 40px 0 20px 0; border-top: 1px double #d4af37; border-bottom: 1px double #d4af37; padding: 15px 0; }
+        .precio-valor { font-size: 42px; color: #d4af37; font-weight: bold; }
+        .estado-chip { color: #00ff88; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+        .btn-whatsapp { display: block; background-color: #25d366; color: white; padding: 18px; text-decoration: none; border-radius: 5px; margin-top: 30px; font-weight: bold; font-size: 16px; text-transform: uppercase; transition: 0.3s; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
         
-        .btn-whatsapp:hover { background-color: #f1c40f; transform: translateY(-2px); }
+        /* ESTILO BLACKÓDIGO */
+        .footer-blackodigo { margin-top: 50px; font-family: sans-serif; font-size: 11px; color: #444; letter-spacing: 2px; text-transform: uppercase; }
+        .footer-blackodigo a { color: #d4af37; font-weight: bold; text-decoration: none; transition: 0.3s; }
+        .footer-blackodigo a:hover { color: #ffffff; }
     </style>
 </head>
 <body>
-
     <div class="contenedor">
         <div class="hero-image"></div>
-        
         <div class="contenido">
             <h1 id="local">EL GORDO CILINDRÓN</h1>
             <div class="fecha" id="fecha">...</div>
 
             <div class="seccion">
-                <div class="seccion-titulo">
-                    <div class="linea"></div>
-                    <div class="titulo-texto">ENTRADA</div>
-                    <div class="linea"></div>
-                </div>
+                <div class="seccion-titulo"><div class="linea"></div><div class="titulo-texto">ENTRADA</div><div class="linea"></div></div>
                 <div class="plato-nombre" id="entrada">...</div>
             </div>
 
             <div class="seccion">
-                <div class="seccion-titulo">
-                    <div class="linea"></div>
-                    <div class="titulo-texto">SEGUNDOS AL CILINDRO</div>
-                    <div class="linea"></div>
-                </div>
-                <div class="plato-nombre" id="plato1">...</div>
-                <div class="plato-nombre" id="plato2">...</div>
+                <div class="seccion-titulo"><div class="linea"></div><div class="titulo-texto">PLATOS DE FONDO</div><div class="linea"></div></div>
+                <div id="lista-platos"></div>
             </div>
 
             <div class="seccion">
-                <div class="seccion-titulo">
-                    <div class="linea"></div>
-                    <div class="titulo-texto">BEBIDA</div>
-                    <div class="linea"></div>
-                </div>
+                <div class="seccion-titulo"><div class="linea"></div><div class="titulo-texto">BEBIDA</div><div class="linea"></div></div>
                 <div class="plato-nombre" id="refresco">...</div>
             </div>
 
@@ -159,8 +53,12 @@
                 <div class="precio-valor" id="precio">...</div>
                 <div class="estado-chip" id="estado">● ABIERTO</div>
             </div>
+            
+            <a href="#" id="btn-whatsapp" class="btn-whatsapp">PEDIR POR WHATSAPP</a>
 
-            <a href="#" id="btn-whatsapp" class="btn-whatsapp">Hacer Pedido por WhatsApp</a>
+            <div class="footer-blackodigo">
+                Hecho por <a href="https://wa.me/51975738431?text=Hola%20Blackódigo,%20vi%20el%20menú%20digital%20de%20El%20Gordo%20Cilindrón%20y%20quiero%20información%20para%20mi%20negocio." target="_blank">BLACKÓDIGO</a>
+            </div>
         </div>
     </div>
 
@@ -175,13 +73,32 @@
 
                 document.getElementById('local').innerText = (fila.Nombre_Local || 'EL GORDO CILINDRÓN').toUpperCase();
                 document.getElementById('fecha').innerText = fila.fecha_hoy || '';
-                document.getElementById('entrada').innerText = fila.Entrada || 'No disponible';
-                document.getElementById('plato1').innerText = fila.Plato_Fondo_1 || '';
-                document.getElementById('plato2').innerText = fila.Plato_Fondo_2 || '';
+                document.getElementById('entrada').innerText = fila.Entrada || '';
                 document.getElementById('refresco').innerText = fila.Refresco || '';
                 document.getElementById('precio').innerText = 'S/ ' + (fila.Precio || '0.00');
                 document.getElementById('estado').innerText = '● ' + (fila.Estado_Local || 'CERRADO');
-                document.getElementById('btn-whatsapp').href = fila.Link_Whatsapp || '#';
+
+                const listaPlatos = document.getElementById('lista-platos');
+                listaPlatos.innerHTML = ''; 
+                let textoPlatos = ""; 
+
+                // Recorre hasta 7 platos de fondo
+                for (let i = 1; i <= 7; i++) {
+                    let nombrePlato = fila['Plato_Fondo_' + i];
+                    if (nombrePlato && nombrePlato.trim() !== "") {
+                        const divPlato = document.createElement('div');
+                        divPlato.className = 'plato-nombre';
+                        divPlato.innerText = nombrePlato;
+                        listaPlatos.appendChild(divPlato);
+                        textoPlatos += "- " + nombrePlato + "%0A";
+                    }
+                }
+
+                // WhatsApp del Restaurante (Carrito inteligente)
+                const numRestaurante = "51921389714"; 
+                const mensaje = `Hola *${fila.Nombre_Local}*! 👋%0AQuiero pedir el menú de hoy: %0A%0A*Entrada:* ${fila.Entrada}%0A*Platos disponibles:*%0A${textoPlatos}%0A*Precio:* S/ ${fila.Precio}%0A%0A¿Me confirman el pedido?`;
+                
+                document.getElementById('btn-whatsapp').href = `https://wa.me/${numRestaurante}?text=${mensaje}`;
                 
             } catch (error) {
                 console.error('Error:', error);
