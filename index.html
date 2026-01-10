@@ -21,10 +21,20 @@
         .estado-chip { color: #00ff88; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
         .btn-whatsapp { display: block; background-color: #25d366; color: white; padding: 18px; text-decoration: none; border-radius: 5px; margin-top: 30px; font-weight: bold; font-size: 16px; text-transform: uppercase; transition: 0.3s; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
         
-        /* ESTILO BLACKÓDIGO */
-        .footer-blackodigo { margin-top: 50px; font-family: sans-serif; font-size: 11px; color: #444; letter-spacing: 2px; text-transform: uppercase; }
-        .footer-blackodigo a { color: #d4af37; font-weight: bold; text-decoration: none; transition: 0.3s; }
-        .footer-blackodigo a:hover { color: #ffffff; }
+        /* SECCIÓN BLACKÓDIGO PROFESIONAL */
+        .footer-blackodigo { margin-top: 60px; font-family: 'Arial', sans-serif; border-top: 1px solid #222; padding-top: 20px; }
+        .footer-label { font-size: 10px; color: #666; letter-spacing: 1px; margin-bottom: 5px; }
+        .footer-blackodigo a { 
+            color: #d4af37; 
+            font-weight: bold; 
+            text-decoration: none; 
+            font-size: 14px;
+            letter-spacing: 3px;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .footer-blackodigo a:hover { transform: scale(1.1); color: #fff; }
+        .cta-agencia { font-size: 9px; color: #d4af37; margin-top: 5px; opacity: 0.7; }
     </style>
 </head>
 <body>
@@ -57,7 +67,11 @@
             <a href="#" id="btn-whatsapp" class="btn-whatsapp">PEDIR POR WHATSAPP</a>
 
             <div class="footer-blackodigo">
-                Hecho por <a href="https://wa.me/51975738431?text=Hola%20Blackódigo,%20vi%20el%20menú%20digital%20de%20El%20Gordo%20Cilindrón%20y%20quiero%20información%20para%20mi%20negocio." target="_blank">BLACKÓDIGO</a>
+                <div class="footer-label">DESARROLLO DIGITAL POR</div>
+                <a href="https://wa.me/51975738431?text=Hola%20Blackódigo,%20vi%20el%20menú%20digital%20de%20El%20Gordo%20Cilindrón%20y%20quiero%20información%20para%20potenciar%20mi%20negocio." target="_blank">
+                    ⚡ BLACKÓDIGO
+                </a>
+                <div class="cta-agencia">CLIC AQUÍ PARA SOLICITAR TU MENÚ</div>
             </div>
         </div>
     </div>
@@ -82,7 +96,6 @@
                 listaPlatos.innerHTML = ''; 
                 let textoPlatos = ""; 
 
-                // Recorre hasta 7 platos de fondo
                 for (let i = 1; i <= 7; i++) {
                     let nombrePlato = fila['Plato_Fondo_' + i];
                     if (nombrePlato && nombrePlato.trim() !== "") {
@@ -94,9 +107,9 @@
                     }
                 }
 
-                // WhatsApp del Restaurante (Carrito inteligente)
-                const numRestaurante = "51921389714"; 
-                const mensaje = `Hola *${fila.Nombre_Local}*! 👋%0AQuiero pedir el menú de hoy: %0A%0A*Entrada:* ${fila.Entrada}%0A*Platos disponibles:*%0A${textoPlatos}%0A*Precio:* S/ ${fila.Precio}%0A%0A¿Me confirman el pedido?`;
+                // WhatsApp del Cliente (Gordo Cilindrón) - 939359415
+                const numRestaurante = "51939359415"; 
+                const mensaje = `Hola *${fila.Nombre_Local}*! 👋%0AQuiero pedir el menú de hoy: %0A%0A*Entrada:* ${fila.Entrada}%0A*Platos:*%0A${textoPlatos}%0A*Precio:* S/ ${fila.Precio}%0A%0A¿Me confirman el pedido?`;
                 
                 document.getElementById('btn-whatsapp').href = `https://wa.me/${numRestaurante}?text=${mensaje}`;
                 
