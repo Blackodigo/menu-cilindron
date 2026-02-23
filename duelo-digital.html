@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DueloDigital | La Arena - RTX 5090 vs Ryzen 9 9950X3D</title>
+    <meta name="description" content="¿Cuál es el rey del hardware en 2025? Vota en el duelo épico entre la NVIDIA RTX 5090 y el AMD Ryzen 9 9950X3D en La Arena de DueloDigital." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'arena-bg': '#050810',
+                        'arena-surface': '#0d1117',
+                        'arena-card': '#0f1623',
+                        'arena-border': '#1e2a3a',
+                        'neon-red': '#ff2d55',
+                        'neon-red-dim': '#7a0f22',
+                        'neon-blue': '#00d4ff',
+                        'neon-blue-dim': '#003d4d',
+                        'neon-gold': '#ffd700',
+                    },
+                    fontFamily: {
+                        'tech': ['Orbitron', 'monospace'],
+                        'body': ['Rajdhani', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-red': 'pulseRed 2s ease-in-out infinite',
+                        'pulse-blue': 'pulseBlue 2s ease-in-out infinite',
+                        'flicker': 'flicker 3s linear infinite',
+                        'scanline': 'scanline 8s linear infinite',
+                        'vs-glow': 'vsGlow 1.5s ease-in-out infinite alternate',
+                        'slide-in-left': 'slideInLeft 0.7s ease-out forwards',
+                        'slide-in-right': 'slideInRight 0.7s ease-out forwards',
+                        'slide-in-up': 'slideInUp 0.6s ease-out forwards',
+                        'float-red': 'floatRed 4s ease-in-out infinite',
+                        'float-blue': 'floatBlue 4s ease-in-out infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'ping-slow': 'ping 3s cubic-bezier(0,0,0.2,1) infinite',
+                        'bar-grow': 'barGrow 1.2s ease-out forwards',
+                        'count-up': 'countUp 0.3s ease-out',
+                        'shake': 'shake 0.5s ease-in-out',
+                        'glow-pulse': 'glowPulse 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pulseRed: {
+                            '0%,100%': { boxShadow: '0 0 20px #ff2d55, 0 0 60px #ff2d5540' },
+                            '50%': { boxShadow: '0 0 40px #ff2d55, 0 0 100px #ff2d5570' },
+                        },
+                        pulseBlue: {
+                            '0%,100%': { boxShadow: '0 0 20px #00d4ff, 0 0 60px #00d4ff40' },
+                            '50%': { boxShadow: '0 0 40px #00d4ff, 0 0 100px #00d4ff70' },
+                        },
+                        flicker: {
+                            '0%,19%,21%,23%,25%,54%,56%,100%': { opacity: '1' },
+                            '20%,24%,55%': { opacity: '0.5' },
+                        },
+                        scanline: {
+                            '0%': { transform: 'translateY(-100vh)' },
+                            '100%': { transform: 'translateY(100vh)' },
+                        },
+                        vsGlow: {
+                            from: { textShadow: '0 0 10px #ffd700, 0 0 30px #ffd700, 0 0 60px #ffd700' },
+                            to: { textShadow: '0 0 20px #ffd700, 0 0 60px #ffd700, 0 0 120px #ffd700aa' },
+                        },
+                        slideInLeft: {
+                            from: { opacity: '0', transform: 'translateX(-80px)' },
+                            to: { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        slideInRight: {
+                            from: { opacity: '0', transform: 'translateX(80px)' },
+                            to: { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        slideInUp: {
+                            from: { opacity: '0', transform: 'translateY(40px)' },
+                            to: { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        floatRed: {
+                            '0%,100%': { transform: 'translateY(0px) rotate(-1deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(1deg)' },
+                        },
+                        floatBlue: {
+                            '0%,100%': { transform: 'translateY(-6px) rotate(1deg)' },
+                            '50%': { transform: 'translateY(6px) rotate(-1deg)' },
+                        },
+                        barGrow: {
+                            from: { width: '0%' },
+                        },
+                        glowPulse: {
+                            '0%,100%': { opacity: '0.6' },
+                            '50%': { opacity: '1' },
+                        },
+                        shake: {
+                            '0%,100%': { transform: 'translateX(0)' },
+                            '20%': { transform: 'translateX(-8px)' },
+                            '40%': { transform: 'translateX(8px)' },
+                            '60%': { transform: 'translateX(-4px)' },
+                            '80%': { transform: 'translateX(4px)' },
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ═════════════════════════════════════════
+           BASE Y FONDO
+           ═════════════════════════════════════════ */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            background-color: #050810;
+            background-image:
+                radial-gradient(ellipse at 15% 50%, rgba(255,45,85,0.07) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 50%, rgba(0,212,255,0.07) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 0%, rgba(255,215,0,0.04) 0%, transparent 40%),
+                radial-gradient(ellipse at 50% 100%,rgba(0,212,255,0.03) 0%, transparent 40%);
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            color: #e2e8f0;
+        }
+
+        /* Cuadrícula de circuito */
+        .circuit-grid {
+            background-image:
+                linear-gradient(rgba(0,212,255,0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,212,255,0.025) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Línea de escaneo CRT */
+        .scanline-wrap { position: relative; }
+        .scanline-wrap::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 6px;
+            background: linear-gradient(transparent, rgba(0,212,255,0.06), transparent);
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ═════════════════════════════════════════
+           TIPOGRAFÍA
+           ═════════════════════════════════════════ */
+        .font-tech { font-family: 'Orbitron', monospace; }
+        .font-body { font-family: 'Rajdhani', sans-serif; }
+
+        /* ═════════════════════════════════════════
+           NAVBAR
+           ═════════════════════════════════════════ */
+        .navbar {
+            background: rgba(5,8,16,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,212,255,0.15);
+            position: fixed; top: 0; z-index: 100;
+        }
+        .nav-logo-text {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(90deg, #ff2d55, #ffd700, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-link {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: rgba(226,232,240,0.7);
+            transition: color 0.3s, text-shadow 0.3s;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+        .nav-link:hover { color: #00d4ff; text-shadow: 0 0 10px #00d4ff80; }
+        .nav-link.active { color: #ffd700; text-shadow: 0 0 10px #ffd70080; }
+
+        /* ═════════════════════════════════════════
+           ENCABEZADO HÉROE
+           ═════════════════════════════════════════ */
+        .hero-section {
+            position: relative;
+            padding: 5rem 1rem 3rem;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(255,45,85,0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(0,212,255,0.12) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,215,0,0.08);
+            border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 9999px;
+            padding: 0.35rem 1.2rem;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: #ffd700;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        .hero-badge-dot {
+            width: 8px; height: 8px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: glowPulse 1.5s ease-in-out infinite;
+            box-shadow: 0 0 8px #ffd700;
+        }
+        .hero-title {
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .hero-title .red-part { color: #ff2d55; text-shadow: 0 0 30px #ff2d5580; }
+        .hero-title .blue-part { color: #00d4ff; text-shadow: 0 0 30px #00d4ff80; }
+        .hero-subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: rgba(226,232,240,0.6);
+            letter-spacing: 0.1em;
+            margin-top: 1rem;
+        }
+
+        /* ═════════════════════════════════════════
+           TARJETAS DE CONTENDIENTES
+           ═════════════════════════════════════════ */
+        .card-red {
+            border: 1px solid rgba(255,45,85,0.35);
+            background: linear-gradient(145deg, #0f1623 0%, #180a10 60%, #0f1623 100%);
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        .card-red::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff2d55, transparent);
+            opacity: 0.6;
+        }
+        .card-red:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255,45,85,0.6);
+            box-shadow: 0 0 40px rgba(255,45,85,0.25);
+        }
+
+        .card-blue {
+            border: 1px solid rgba(0,212,255,0.35);
+            background: linear-gradient(145deg, #0f1623 0%, #0a1218 60%, #0f1623 100%);
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        .card-blue::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            opacity: 0.6;
+        }
+        .card-blue:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0,212,255,0.6);
+            box-shadow: 0 0 40px rgba(0,212,255,0.25);
+        }
+
+        /* Botones de votación */
+        .btn-vote-red {
+            background: linear-gradient(135deg, #ff2d55 0%, #cc1a42 100%);
+            border: 1px solid rgba(255,45,85,0.5);
+            color: white;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255,45,85,0.3);
+        }
+        .btn-vote-red:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255,45,85,0.5);
+        }
+        .btn-vote-red:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-vote-blue {
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            border: 1px solid rgba(0,212,255,0.5);
+            color: white;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0,212,255,0.3);
+        }
+        .btn-vote-blue:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0,212,255,0.5);
+        }
+        .btn-vote-blue:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Barra de progreso */
+        .progress-container {
+            position: relative;
+            height: 40px;
+            background: rgba(13,17,23,0.6);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0,212,255,0.2);
+        }
+        .progress-bar-red {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #ff2d55, #ff4570);
+            transition: width 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+            box-shadow: 0 0 20px rgba(255,45,85,0.4);
+        }
+        .progress-bar-blue {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #0099cc, #00d4ff);
+            transition: width 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+            box-shadow: 0 0 20px rgba(0,212,255,0.4);
+        }
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 0.875rem;
+            z-index: 10;
+        }
+        .progress-text-red {
+            left: 1rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,45,85,0.8);
+        }
+        .progress-text-blue {
+            right: 1rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0,212,255,0.8);
+        }
+
+        /* VS Badge */
+        .vs-badge {
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: 3rem;
+            color: #ffd700;
+            text-shadow: 0 0 20px #ffd700;
+            animation: vs-glow 1.5s ease-in-out infinite alternate;
+        }
+    </style>
+</head>
+<body class="scanline-wrap circuit-grid">
+    <!-- NAVBAR -->
+    <nav class="navbar w-full">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">⚔️</span>
+                <h1 class="nav-logo-text text-2xl font-bold tracking-wider">DUELODIGITAL</h1>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="nav-link">Inicio</a>
+                <a href="#" class="nav-link active">La Arena</a>
+                <a href="#" class="nav-link">Rankings</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="hero-badge animate-slide-in-up">
+                <span class="hero-badge-dot"></span>
+                <span>DUELO EN VIVO</span>
+            </div>
+            <h2 class="hero-title animate-slide-in-up">
+                <span class="red-part">BATALLA</span>
+                <span class="text-slate-400"> DE </span>
+                <span class="blue-part">TITANES</span>
+            </h2>
+            <p class="hero-subtitle animate-slide-in-up">
+                EL ENFRENTAMIENTO DEFINITIVO DEL HARDWARE 2025
+            </p>
+        </div>
+    </section>
+
+    <!-- ARENA DE BATALLA -->
+    <section class="max-w-7xl mx-auto px-6 py-12">
+        <!-- Grid de contendientes -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start mb-12">
+            <!-- Contendiente A: RTX 5090 -->
+            <div class="card-red p-8 animate-slide-in-left">
+                <div class="text-center mb-6">
+                    <div class="text-6xl mb-4">🔥</div>
+                    <h3 class="font-tech text-3xl font-bold text-neon-red mb-2">RTX 5090</h3>
+                    <p class="text-slate-400 text-sm uppercase tracking-wide">NVIDIA GeForce</p>
+                </div>
+                <div class="space-y-3 mb-6 text-sm text-slate-300">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">CUDA Cores:</span>
+                        <span class="font-semibold">21,760</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">VRAM:</span>
+                        <span class="font-semibold">32GB GDDR7</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Ray Tracing:</span>
+                        <span class="font-semibold">Gen 4</span>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-tech font-bold text-neon-red mb-1" id="votosA-display">0</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-wide mb-4">Votos</div>
+                    <button id="btn-votar-A" class="btn-vote-red w-full">
+                        Votar RTX 5090
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contendiente B: Ryzen 9 9950X3D -->
+            <div class="card-blue p-8 animate-slide-in-right">
+                <div class="text-center mb-6">
+                    <div class="text-6xl mb-4">💎</div>
+                    <h3 class="font-tech text-3xl font-bold text-neon-blue mb-2">RYZEN 9 9950X3D</h3>
+                    <p class="text-slate-400 text-sm uppercase tracking-wide">AMD Processor</p>
+                </div>
+                <div class="space-y-3 mb-6 text-sm text-slate-300">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Cores/Threads:</span>
+                        <span class="font-semibold">16C / 32T</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">3D V-Cache:</span>
+                        <span class="font-semibold">128MB</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Boost Clock:</span>
+                        <span class="font-semibold">5.7 GHz</span>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-tech font-bold text-neon-blue mb-1" id="votosB-display">0</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-wide mb-4">Votos</div>
+                    <button id="btn-votar-B" class="btn-vote-blue w-full">
+                        Votar Ryzen 9950X3D
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VS Badge Central -->
+        <div class="text-center my-12">
+            <div class="vs-badge">VS</div>
+        </div>
+
+        <!-- Barra de Progreso -->
+        <div class="max-w-4xl mx-auto animate-slide-in-up">
+            <div class="mb-4 flex justify-between items-center">
+                <div class="font-tech text-lg text-neon-red" id="porcentajeA">0%</div>
+                <div class="font-body text-sm text-slate-500 uppercase tracking-wider">Resultados en Tiempo Real</div>
+                <div class="font-tech text-lg text-neon-blue" id="porcentajeB">0%</div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar-red" id="barraA" style="width: 0%"></div>
+                <div class="progress-bar-blue" id="barraB" style="width: 0%"></div>
+                <div class="progress-text progress-text-red">RTX 5090</div>
+                <div class="progress-text progress-text-blue">RYZEN 9950X3D</div>
+            </div>
+            <div class="mt-4 text-center">
+                <p class="text-sm text-slate-400" id="total-votos">Total de votos: 0</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FIREBASE SDK v10+ (MODULAR) -->
+    <script type="module">
+        // ════════════════════════════════════════════════════════════════
+        // IMPORTACIÓN DE FIREBASE SDK (v10+)
+        // ════════════════════════════════════════════════════════════════
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+        import {
+            getFirestore,
+            doc,
+            onSnapshot,
+            updateDoc,
+            increment
+        } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+
+        // ════════════════════════════════════════════════════════════════
+        // CONFIGURACIÓN DE FIREBASE
+        // ════════════════════════════════════════════════════════════════
+        // PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE
+        const firebaseConfig = {
+            apiKey: "TU_API_KEY",
+            authDomain: "TU_AUTH_DOMAIN",
+            projectId: "TU_PROJECT_ID",
+            storageBucket: "TU_STORAGE_BUCKET",
+            messagingSenderId: "TU_MESSAGING_SENDER_ID",
+            appId: "TU_APP_ID"
+        };
+
+        // Inicializar Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // ════════════════════════════════════════════════════════════════
+        // REFERENCIAS A LA BASE DE DATOS
+        // ════════════════════════════════════════════════════════════════
+        const dueloRef = doc(db, 'duelos', 'rtx5090_vs_ryzen');
+
+        // ════════════════════════════════════════════════════════════════
+        // ELEMENTOS DEL DOM
+        // ════════════════════════════════════════════════════════════════
+        const btnVotarA = document.getElementById('btn-votar-A');
+        const btnVotarB = document.getElementById('btn-votar-B');
+        const votosADisplay = document.getElementById('votosA-display');
+        const votosBDisplay = document.getElementById('votosB-display');
+        const porcentajeA = document.getElementById('porcentajeA');
+        const porcentajeB = document.getElementById('porcentajeB');
+        const barraA = document.getElementById('barraA');
+        const barraB = document.getElementById('barraB');
+        const totalVotos = document.getElementById('total-votos');
+
+        // ════════════════════════════════════════════════════════════════
+        // PROTECCIÓN ANTI-SPAM CON LOCALSTORAGE
+        // ════════════════════════════════════════════════════════════════
+        const STORAGE_KEY = 'duelo_rtx5090_vs_ryzen_voted';
+
+        function yaVoto() {
+            return localStorage.getItem(STORAGE_KEY) === 'true';
+        }
+
+        function marcarComoVotado() {
+            localStorage.setItem(STORAGE_KEY, 'true');
+        }
+
+        function bloquearBotones() {
+            btnVotarA.disabled = true;
+            btnVotarB.disabled = true;
+            btnVotarA.textContent = 'Ya votaste';
+            btnVotarB.textContent = 'Ya votaste';
+        }
+
+        // Verificar si ya votó al cargar la página
+        if (yaVoto()) {
+            bloquearBotones();
+        }
+
+        // ════════════════════════════════════════════════════════════════
+        // FUNCIÓN PARA ACTUALIZAR LA INTERFAZ
+        // ════════════════════════════════════════════════════════════════
+        function actualizarInterfaz(votosA, votosB) {
+            const total = votosA + votosB;
+
+            // Actualizar contadores
+            votosADisplay.textContent = votosA.toLocaleString();
+            votosBDisplay.textContent = votosB.toLocaleString();
+            totalVotos.textContent = `Total de votos: ${total.toLocaleString()}`;
+
+            // Calcular porcentajes
+            let pctA = 0;
+            let pctB = 0;
+
+            if (total > 0) {
+                pctA = Math.round((votosA / total) * 100);
+                pctB = Math.round((votosB / total) * 100);
+            }
+
+            // Actualizar porcentajes y barras
+            porcentajeA.textContent = `${pctA}%`;
+            porcentajeB.textContent = `${pctB}%`;
+            barraA.style.width = `${pctA}%`;
+            barraB.style.width = `${pctB}%`;
+        }
+
+        // ════════════════════════════════════════════════════════════════
+        // ESCUCHAR CAMBIOS EN TIEMPO REAL (onSnapshot)
+        // ════════════════════════════════════════════════════════════════
+        onSnapshot(dueloRef, (docSnap) => {
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                const votosA = data.votosA || 0;
+                const votosB = data.votosB || 0;
+                actualizarInterfaz(votosA, votosB);
+            } else {
+                console.log('El documento no existe aún.');
+                actualizarInterfaz(0, 0);
+            }
+        }, (error) => {
+            console.error('Error al escuchar cambios:', error);
+        });
+
+        // ════════════════════════════════════════════════════════════════
+        // LÓGICA DE VOTACIÓN CON TRANSACCIONES
+        // ════════════════════════════════════════════════════════════════
+        async function votar(campo) {
+            // Verificar si ya votó
+            if (yaVoto()) {
+                alert('Ya has votado en este duelo.');
+                return;
+            }
+
+            try {
+                // Usar increment para sumar 1 voto de forma atómica
+                await updateDoc(dueloRef, {
+                    [campo]: increment(1)
+                });
+
+                // Marcar como votado y bloquear botones
+                marcarComoVotado();
+                bloquearBotones();
+
+                // Feedback visual
+                console.log(`Voto registrado para ${campo}`);
+            } catch (error) {
+                console.error('Error al votar:', error);
+                alert('Error al registrar tu voto. Intenta de nuevo.');
+            }
+        }
+
+        // Event listeners para los botones
+        btnVotarA.addEventListener('click', () => votar('votosA'));
+        btnVotarB.addEventListener('click', () => votar('votosB'));
+
+    </script>
+</body>
+</html>
