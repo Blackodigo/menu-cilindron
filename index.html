@@ -1,117 +1,736 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menú El Gordo Cilindrón</title>
-    <style>
-        body { background-color: #0a0a0a; color: #ffffff; font-family: 'Georgia', serif; margin: 0; padding: 0; display: flex; justify-content: center; }
-        .contenedor { max-width: 450px; width: 100%; background: #111111; min-height: 100vh; box-shadow: 0 0 50px rgba(0,0,0,0.8); position: relative; padding-bottom: 30px; }
-        .hero-image { width: 100%; height: 250px; background-image: linear-gradient(to bottom, rgba(0,0,0,0) 60%, #111111 100%), url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center; }
-        .contenido { padding: 0 30px; text-align: center; margin-top: -20px; }
-        h1 { color: #d4af37; font-size: 32px; margin: 0; text-transform: uppercase; letter-spacing: 3px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        .fecha { color: #888; font-size: 13px; margin-bottom: 30px; font-style: italic; }
-        .seccion { margin-bottom: 30px; }
-        .seccion-titulo { display: flex; align-items: center; justify-content: center; margin-bottom: 15px; }
-        .linea { flex-grow: 1; height: 1px; background: #333; }
-        .titulo-texto { padding: 0 15px; color: #d4af37; font-size: 14px; letter-spacing: 2px; font-weight: bold; }
-        .plato-nombre { font-size: 18px; color: #f0f0f0; margin: 8px 0; font-weight: 500; }
-        .precio-caja { margin: 40px 0 20px 0; border-top: 1px double #d4af37; border-bottom: 1px double #d4af37; padding: 15px 0; }
-        .precio-valor { font-size: 42px; color: #d4af37; font-weight: bold; }
-        .estado-chip { color: #00ff88; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
-        .btn-whatsapp { display: block; background-color: #25d366; color: white; padding: 18px; text-decoration: none; border-radius: 5px; margin-top: 30px; font-weight: bold; font-size: 16px; text-transform: uppercase; transition: 0.3s; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
-        .footer-blackodigo { margin-top: 60px; font-family: 'Arial', sans-serif; border-top: 1px solid #222; padding-top: 20px; }
-        .footer-label { font-size: 10px; color: #666; letter-spacing: 1px; margin-bottom: 5px; }
-        .footer-blackodigo a { color: #d4af37; font-weight: bold; text-decoration: none; font-size: 14px; letter-spacing: 3px; display: inline-block; transition: 0.3s; }
-        .footer-blackodigo a:hover { transform: scale(1.1); color: #fff; }
-        .cta-agencia { font-size: 9px; color: #d4af37; margin-top: 5px; opacity: 0.7; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DueloDigital | Portal de Análisis Tecnológico</title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="DueloDigital — Análisis de Tecnología 2026">
+  <meta property="og:description" content="Evaluamos el impacto real de los productos que definen el ecosistema digital. Rigor técnico y pruebas de campo.">
+  <meta property="og:type" content="website">
+  <meta name="description" content="DueloDigital: Portal de análisis tecnológico con reviews, comparativas y duelos comunitarios. Dirigido por Antony Cavero.">
+  <meta name="theme-color" content="#ff4d00">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'plasma-orange': '#ff4d00',
+            'plasma-light': '#ff8533',
+            'void-black': '#030407',
+            'deep-surface': '#0a0b0f',
+          },
+          keyframes: {
+            'fade-up': {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            'fade-in': {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            'pulse-glow': {
+              '0%, 100%': { boxShadow: '0 0 15px rgba(255,77,0,0.15)' },
+              '50%': { boxShadow: '0 0 30px rgba(255,77,0,0.35)' },
+            },
+            'slide-in-right': {
+              '0%': { opacity: '0', transform: 'translateX(40px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            'toast-in': {
+              '0%': { opacity: '0', transform: 'translateY(-20px) scale(0.95)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+            'toast-out': {
+              '0%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+              '100%': { opacity: '0', transform: 'translateY(-20px) scale(0.95)' },
+            },
+            'shimmer': {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+          },
+          animation: {
+            'fade-up': 'fade-up 0.8s ease-out forwards',
+            'fade-up-delay-1': 'fade-up 0.8s ease-out 0.15s forwards',
+            'fade-up-delay-2': 'fade-up 0.8s ease-out 0.3s forwards',
+            'fade-up-delay-3': 'fade-up 0.8s ease-out 0.45s forwards',
+            'fade-in': 'fade-in 0.6s ease-out forwards',
+            'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
+            'slide-in-right': 'slide-in-right 0.6s ease-out forwards',
+            'toast-in': 'toast-in 0.35s ease-out forwards',
+            'toast-out': 'toast-out 0.3s ease-in forwards',
+            'shimmer': 'shimmer 1.8s ease-in-out infinite',
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #030407;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      background-image:
+        linear-gradient(rgba(255, 77, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 77, 0, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      background-attachment: fixed;
+      scroll-behavior: smooth;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #ff4d00, #ff8533, #ff4d00);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .glass-card {
+      background: rgba(10, 11, 15, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 1rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 77, 0, 0.4);
+      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.6), 0 0 30px -5px rgba(255, 77, 0, 0.08);
+      transform: translateY(-2px);
+    }
+
+    /* Vote progress bar */
+    .vote-bar {
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      transition: all 0.5s ease;
+    }
+    .vote-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #ff4d00, #ff8533);
+      transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Skeleton loading */
+    .skeleton {
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.8s ease-in-out infinite;
+      border-radius: 0.5rem;
+    }
+
+    /* Toast container */
+    #toast-container {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      max-width: 340px;
+    }
+    .toast-success {
+      background: rgba(0, 200, 83, 0.15);
+      color: #4ade80;
+      border-color: rgba(0, 200, 83, 0.2);
+    }
+    .toast-error {
+      background: rgba(255, 50, 50, 0.15);
+      color: #f87171;
+      border-color: rgba(255, 50, 50, 0.2);
+    }
+    .toast-info {
+      background: rgba(255, 77, 0, 0.15);
+      color: #ff8533;
+      border-color: rgba(255, 77, 0, 0.2);
+    }
+
+    /* Scroll to top */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 100;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 77, 0, 0.9);
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+      box-shadow: 0 4px 20px rgba(255, 77, 0, 0.3);
+    }
+    #scrollTopBtn.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    #scrollTopBtn:hover {
+      background: #ff8533;
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    /* Mobile nav */
+    #mobileMenu {
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #mobileMenu.open {
+      transform: translateX(0);
+    }
+
+    /* Focus states for accessibility */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #ff4d00;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #030407; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 77, 0, 0.3); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 77, 0, 0.5); }
+  </style>
 </head>
-<body>
-    <div class="contenedor">
-        <div class="hero-image"></div>
-        <div class="contenido">
-            <h1 id="local">EL GORDO CILINDRÓN</h1>
-            <div class="fecha" id="fecha">...</div>
+<body class="antialiased">
 
-            <div class="seccion">
-                <div class="seccion-titulo"><div class="linea"></div><div class="titulo-texto">ENTRADA</div><div class="linea"></div></div>
-                <div class="plato-nombre" id="entrada">...</div>
-            </div>
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-            <div class="seccion">
-                <div class="seccion-titulo"><div class="linea"></div><div class="titulo-texto">PLATOS DE FONDO</div><div class="linea"></div></div>
-                <div id="lista-platos"></div>
-            </div>
-
-            <div class="seccion">
-                <div class="seccion-titulo"><div class="linea"></div><div class="titulo-texto">BEBIDA</div><div class="linea"></div></div>
-                <div class="plato-nombre" id="refresco">...</div>
-            </div>
-
-            <div class="precio-caja">
-                <div class="precio-valor" id="precio">...</div>
-                <div class="estado-chip" id="estado">● ABIERTO</div>
-            </div>
-            
-            <a href="#" id="btn-whatsapp" class="btn-whatsapp">PEDIR POR WHATSAPP</a>
-
-            <div class="footer-blackodigo">
-                <div class="footer-label">DESARROLLO DIGITAL POR</div>
-                <a href="https://wa.me/51975738431?text=Hola%20Blackódigo,%20vi%20el%20menú%20digital%20de%20El%20Gordo%20Cilindrón%20y%20quiero%20información%20para%20potenciar%20mi%20negocio." target="_blank">
-                    ⚡ BLACKÓDIGO
-                </a>
-                <div class="cta-agencia">CLIC AQUÍ PARA SOLICITAR TU MENÚ</div>
-            </div>
-        </div>
+  <!-- Header -->
+  <header class="px-6 md:px-8 py-4 flex justify-between items-center border-b border-white/5 bg-[#030407]/95 backdrop-blur-xl sticky top-0 z-50" role="banner">
+    <div class="flex items-center gap-4">
+      <a href="#" class="text-3xl font-black text-white bg-plasma-orange px-2.5 py-0.5 rounded shadow-lg shadow-plasma-orange/20 hover:shadow-plasma-orange/40 transition-shadow" aria-label="DueloDigital inicio">D²</a>
+      <div class="hidden sm:block">
+        <div class="text-[11px] font-black uppercase tracking-[0.2em] text-white">DueloDigital</div>
+        <div class="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Portal de Análisis</div>
+      </div>
     </div>
 
-    <script>
-        const urlApi = 'https://api.sheetbest.com/sheets/4ea8c9fe-1d98-43c1-8a06-f65684c08199';
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex gap-10 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500" role="navigation" aria-label="Navegación principal">
+      <a href="#reviews" class="hover:text-plasma-orange transition-colors duration-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-plasma-orange after:transition-all after:duration-300 hover:after:w-full">Reviews</a>
+      <a href="#hardware" class="hover:text-plasma-orange transition-colors duration-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-plasma-orange after:transition-all after:duration-300 hover:after:w-full">Hardware</a>
+      <a href="#arena" class="hover:text-plasma-orange transition-colors duration-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-plasma-orange after:transition-all after:duration-300 hover:after:w-full">La Arena</a>
+    </nav>
 
-        async function cargarMenu() {
-            try {
-                const response = await fetch(urlApi);
-                const data = await response.json();
-                const fila = data[0]; 
+    <div class="flex items-center gap-3">
+      <button id="logoutBtn" class="hidden text-[9px] font-black uppercase tracking-widest text-red-500 hover:text-red-400 transition-colors border border-red-500/20 hover:border-red-500/40 px-3 py-2 rounded-lg" aria-label="Cerrar sesión">Salir</button>
+      <button id="loginBtn" class="bg-white/5 border border-white/10 px-5 py-2.5 rounded-full text-[10px] font-black uppercase hover:bg-plasma-orange hover:border-plasma-orange/50 transition-all duration-300 hover:shadow-lg hover:shadow-plasma-orange/20" aria-label="Iniciar sesión con Google">Acceso Comunidad</button>
 
-                // Guardamos el nombre del local de forma segura
-                const nombreLocal = fila.Nombre_Local || 'EL GORDO CILINDRÓN';
-                
-                document.getElementById('local').innerText = nombreLocal.toUpperCase();
-                document.getElementById('fecha').innerText = fila.fecha_hoy || '';
-                document.getElementById('entrada').innerText = fila.Entrada || '';
-                document.getElementById('refresco').innerText = fila.Refresco || '';
-                document.getElementById('precio').innerText = 'S/ ' + (fila.Precio || '0.00');
-                document.getElementById('estado').innerText = '● ' + (fila.Estado_Local || 'CERRADO');
+      <!-- Mobile hamburger -->
+      <button id="hamburgerBtn" class="lg:hidden flex flex-col gap-[5px] p-2 group" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span class="block w-5 h-[2px] bg-gray-400 group-hover:bg-plasma-orange transition-all duration-300 origin-center" id="ham-top"></span>
+        <span class="block w-5 h-[2px] bg-gray-400 group-hover:bg-plasma-orange transition-all duration-300" id="ham-mid"></span>
+        <span class="block w-3 h-[2px] bg-gray-400 group-hover:bg-plasma-orange transition-all duration-300 origin-center" id="ham-bot"></span>
+      </button>
+    </div>
+  </header>
 
-                const listaPlatos = document.getElementById('lista-platos');
-                listaPlatos.innerHTML = ''; 
-                let textoPlatos = ""; 
+  <!-- Mobile Menu Overlay -->
+  <div id="mobileMenu" class="fixed inset-0 z-40 bg-void-black/98 backdrop-blur-xl flex flex-col items-center justify-center gap-8 lg:hidden" role="dialog" aria-label="Menú de navegación móvil">
+    <nav class="flex flex-col items-center gap-8 text-lg font-black uppercase tracking-[0.2em] text-gray-400">
+      <a href="#reviews" class="mobile-nav-link hover:text-plasma-orange transition-colors">Reviews</a>
+      <a href="#hardware" class="mobile-nav-link hover:text-plasma-orange transition-colors">Hardware</a>
+      <a href="#arena" class="mobile-nav-link hover:text-plasma-orange transition-colors">La Arena</a>
+    </nav>
+  </div>
 
-                for (let i = 1; i <= 7; i++) {
-                    let nombrePlato = fila['Plato_Fondo_' + i];
-                    if (nombrePlato && nombrePlato.trim() !== "") {
-                        const divPlato = document.createElement('div');
-                        divPlato.className = 'plato-nombre';
-                        divPlato.innerText = nombrePlato;
-                        listaPlatos.appendChild(divPlato);
-                        textoPlatos += "- " + nombrePlato + "%0A";
-                    }
-                }
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-6 md:px-8 pt-16 md:pt-20 pb-8" role="main">
 
-                // WhatsApp del Cliente (Gordo Cilindrón) - 939359415
-                const numRestaurante = "51939359415"; 
-                // Aquí corregimos el saludo para que use la variable nombreLocal
-                const mensaje = `Hola *${nombreLocal}*! 👋%0AQuiero pedir el menú de hoy: %0A%0A*Entrada:* ${fila.Entrada}%0A*Platos:*%0A${textoPlatos}%0A*Precio:* S/ ${fila.Precio}%0A%0A¿Me confirman el pedido?`;
-                
-                document.getElementById('btn-whatsapp').href = `https://wa.me/${numRestaurante}?text=${mensaje}`;
-                
-            } catch (error) {
-                console.error('Error:', error);
-            }
+    <!-- Hero Section -->
+    <section class="max-w-4xl mb-24 md:mb-32" aria-label="Introducción">
+      <h1 class="text-5xl sm:text-6xl md:text-8xl font-black tracking-tighter mb-8 uppercase leading-[0.9] opacity-0 animate-fade-up">
+        ANÁLISIS DE<br><span class="text-gradient">TECNOLOGÍA 2026</span>
+      </h1>
+      <p class="text-gray-400 text-base sm:text-lg md:text-xl max-w-2xl font-medium leading-relaxed mb-6 opacity-0 animate-fade-up-delay-1">
+        Evaluamos el impacto real de los productos que definen el ecosistema digital. Rigor técnico y pruebas de campo dirigidas por <span class="text-white border-b-2 border-plasma-orange">Antony Cavero</span>.
+      </p>
+      <div class="flex flex-wrap gap-4 opacity-0 animate-fade-up-delay-2">
+        <a href="#reviews" class="inline-block bg-plasma-orange text-white text-[10px] font-black uppercase tracking-[0.2em] px-7 py-3.5 rounded-full hover:brightness-110 hover:shadow-lg hover:shadow-plasma-orange/30 transition-all duration-300">Ver Análisis</a>
+        <a href="#arena" class="inline-block border border-white/10 text-white text-[10px] font-black uppercase tracking-[0.2em] px-7 py-3.5 rounded-full hover:border-plasma-orange/50 hover:text-plasma-orange transition-all duration-300">Ir a La Arena</a>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="mb-24 md:mb-32" aria-label="Análisis de productos">
+      <div class="flex items-end justify-between mb-12">
+        <div>
+          <h2 class="text-plasma-orange font-black uppercase tracking-[0.3em] text-xs mb-2">Editor's Choice</h2>
+          <p class="text-2xl sm:text-3xl font-black text-white uppercase tracking-tighter">Análisis de Productos</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+        <!-- Featured Article -->
+        <article class="lg:col-span-8 glass-card group cursor-pointer overflow-hidden" aria-label="Artículo destacado: MacBook Pro M5 Max">
+          <div class="aspect-video overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=1200&q=80" alt="MacBook Pro M5 Max sobre escritorio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0b0f] via-transparent to-transparent opacity-60"></div>
+            <span class="absolute top-4 left-4 bg-plasma-orange text-white text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full">Destacado</span>
+          </div>
+          <div class="p-8 md:p-10">
+            <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-4 md:mb-6 group-hover:text-plasma-orange transition-colors duration-300 leading-tight">MacBook Pro M5 Max: Rendimiento en el límite de la física</h3>
+            <p class="text-gray-400 text-base md:text-lg mb-6 md:mb-8 leading-relaxed">¿Es realmente el salto generacional que prometía Apple? Lo sometemos a flujos de trabajo de renderizado masivo, compilación de proyectos y edición multicapa.</p>
+            <div class="flex flex-wrap items-center gap-4 md:gap-6">
+              <span class="text-[10px] font-black uppercase tracking-widest text-gray-500">Antony Cavero</span>
+              <span class="w-1 h-1 bg-plasma-orange rounded-full hidden sm:block"></span>
+              <span class="text-[10px] font-black uppercase tracking-widest text-gray-500">23 Feb 2026</span>
+              <span class="w-1 h-1 bg-plasma-orange rounded-full hidden sm:block"></span>
+              <span class="text-[10px] font-black uppercase tracking-widest text-plasma-orange/70">12 min lectura</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Side Articles -->
+        <div class="lg:col-span-4 flex flex-col gap-8 lg:gap-10">
+          <article class="glass-card p-7 md:p-8 group cursor-pointer border-l-4 border-transparent hover:border-plasma-orange" aria-label="Sony WH-1000XM6">
+            <span class="text-[9px] font-black uppercase tracking-widest text-plasma-orange/50 mb-3 block">Audio</span>
+            <h4 class="text-lg md:text-xl font-black text-white mb-3 leading-tight group-hover:text-plasma-orange transition-colors duration-300">Sony WH-1000XM6: Silencio Neuronal</h4>
+            <p class="text-gray-500 text-sm leading-relaxed mb-4">Analizamos si el nuevo chip de audio con IA adaptativa justifica la actualización desde la generación anterior.</p>
+            <span class="text-[9px] font-black uppercase tracking-widest text-gray-600">8 min lectura</span>
+          </article>
+          <article class="glass-card p-7 md:p-8 group cursor-pointer border-l-4 border-transparent hover:border-plasma-orange" aria-label="RTX 6090">
+            <span class="text-[9px] font-black uppercase tracking-widest text-plasma-orange/50 mb-3 block">GPU</span>
+            <h4 class="text-lg md:text-xl font-black text-white mb-3 leading-tight group-hover:text-plasma-orange transition-colors duration-300">RTX 6090: Trazado total</h4>
+            <p class="text-gray-500 text-sm leading-relaxed mb-4">¿Es este el hardware definitivo para IA local y renderizado en tiempo real?</p>
+            <span class="text-[9px] font-black uppercase tracking-widest text-gray-600">10 min lectura</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware Section -->
+    <section id="hardware" class="mb-24 md:mb-32" aria-label="Noticias de hardware">
+      <div class="mb-12">
+        <h2 class="text-plasma-orange font-black uppercase tracking-[0.3em] text-xs mb-2">Latest Drops</h2>
+        <p class="text-2xl sm:text-3xl font-black text-white uppercase tracking-tighter">Hardware Destacado</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="glass-card p-7 group cursor-pointer">
+          <span class="text-[9px] font-black uppercase tracking-widest text-plasma-orange/50 mb-3 block">Procesadores</span>
+          <h4 class="text-lg font-black text-white mb-3 leading-tight group-hover:text-plasma-orange transition-colors duration-300">AMD Ryzen 9 9950X3D</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">El nuevo rey del gaming con V-Cache de tercera generación y eficiencia energética mejorada.</p>
+        </article>
+        <article class="glass-card p-7 group cursor-pointer">
+          <span class="text-[9px] font-black uppercase tracking-widest text-plasma-orange/50 mb-3 block">Almacenamiento</span>
+          <h4 class="text-lg font-black text-white mb-3 leading-tight group-hover:text-plasma-orange transition-colors duration-300">Samsung 990 EVO Plus</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">PCIe 5.0 a precio accesible: velocidades de lectura que superan los 14 GB/s.</p>
+        </article>
+        <article class="glass-card p-7 group cursor-pointer">
+          <span class="text-[9px] font-black uppercase tracking-widest text-plasma-orange/50 mb-3 block">Monitores</span>
+          <h4 class="text-lg font-black text-white mb-3 leading-tight group-hover:text-plasma-orange transition-colors duration-300">LG UltraGear OLED 32"</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">4K a 240Hz con panel WOLED de nueva generación. ¿El monitor definitivo?</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Arena Section -->
+    <section id="arena" class="mb-24 md:mb-32" aria-label="Arena de votación comunitaria">
+      <div class="mb-12 text-left">
+        <h2 class="text-plasma-orange font-black uppercase tracking-[0.3em] text-xs mb-2">Community Debate</h2>
+        <p class="text-2xl sm:text-3xl font-black text-white uppercase tracking-tighter">La Arena de Decisión</p>
+        <p class="text-gray-500 text-sm mt-3 max-w-lg">Inicia sesión para votar. Tu voto cuenta una vez por duelo.</p>
+      </div>
+
+      <!-- Loading Skeleton -->
+      <div id="arena-skeleton" class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div class="glass-card overflow-hidden">
+          <div class="skeleton h-12 m-5 rounded"></div>
+          <div class="flex p-10 gap-10 items-center justify-between">
+            <div class="text-center flex-1"><div class="skeleton h-4 w-20 mx-auto mb-3 rounded"></div><div class="skeleton h-12 w-16 mx-auto rounded"></div></div>
+            <div class="skeleton h-8 w-8 rounded-full"></div>
+            <div class="text-center flex-1"><div class="skeleton h-4 w-20 mx-auto mb-3 rounded"></div><div class="skeleton h-12 w-16 mx-auto rounded"></div></div>
+          </div>
+        </div>
+        <div class="glass-card overflow-hidden">
+          <div class="skeleton h-12 m-5 rounded"></div>
+          <div class="flex p-10 gap-10 items-center justify-between">
+            <div class="text-center flex-1"><div class="skeleton h-4 w-20 mx-auto mb-3 rounded"></div><div class="skeleton h-12 w-16 mx-auto rounded"></div></div>
+            <div class="skeleton h-8 w-8 rounded-full"></div>
+            <div class="text-center flex-1"><div class="skeleton h-4 w-20 mx-auto mb-3 rounded"></div><div class="skeleton h-12 w-16 mx-auto rounded"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actual Arena Grid -->
+      <div id="arena-grid" class="grid grid-cols-1 md:grid-cols-2 gap-10 hidden"></div>
+
+      <!-- Empty state -->
+      <div id="arena-empty" class="hidden text-center py-20">
+        <p class="text-gray-600 text-sm font-bold uppercase tracking-widest">No hay duelos activos</p>
+        <p class="text-gray-700 text-xs mt-2">Los editores publicarán nuevas confrontaciones pronto.</p>
+      </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section id="adminPanel" class="hidden mb-24 md:mb-32 p-8 md:p-10 glass-card border-plasma-orange/20 bg-plasma-orange/5" aria-label="Panel de administración">
+      <h2 class="text-plasma-orange font-black mb-8 md:mb-10 uppercase text-xs tracking-[0.4em]">Panel Editorial de Control</h2>
+      <form id="duelForm" class="grid grid-cols-1 md:grid-cols-2 gap-5 text-left">
+        <div class="md:col-span-2">
+          <label for="duel-title" class="block text-[9px] font-black uppercase tracking-widest text-gray-500 mb-2">Título del Duelo</label>
+          <input id="duel-title" type="text" placeholder="Ej: Batalla de Procesadores 2026" maxlength="100" required class="w-full bg-black/60 border border-white/10 p-4 rounded-lg text-white outline-none focus:border-plasma-orange transition-colors" autocomplete="off">
+        </div>
+        <div>
+          <label for="p1-name" class="block text-[9px] font-black uppercase tracking-widest text-gray-500 mb-2">Producto A</label>
+          <input id="p1-name" type="text" placeholder="Ej: Apple M5 Max" maxlength="60" required class="w-full bg-black/60 border border-white/10 p-4 rounded-lg text-white outline-none focus:border-plasma-orange transition-colors" autocomplete="off">
+        </div>
+        <div>
+          <label for="p2-name" class="block text-[9px] font-black uppercase tracking-widest text-gray-500 mb-2">Producto B</label>
+          <input id="p2-name" type="text" placeholder="Ej: AMD Ryzen 9 9950X" maxlength="60" required class="w-full bg-black/60 border border-white/10 p-4 rounded-lg text-white outline-none focus:border-plasma-orange transition-colors" autocomplete="off">
+        </div>
+        <button type="submit" id="addDuel" class="md:col-span-2 bg-plasma-orange text-white font-black p-5 rounded-lg uppercase text-[10px] tracking-[0.3em] hover:brightness-110 hover:shadow-lg hover:shadow-plasma-orange/20 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed">Publicar Confrontación</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="px-6 md:px-8 py-16 md:py-20 border-t border-white/5 bg-deep-surface" role="contentinfo">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 mb-10">
+        <div class="text-center md:text-left">
+          <span class="text-2xl font-black text-white">DUELO<span class="text-plasma-orange">DIGITAL</span></span>
+          <p class="text-[10px] text-gray-600 uppercase tracking-[0.3em] mt-2">Análisis Tecnológico Independiente</p>
+        </div>
+        <nav class="flex gap-8 text-[10px] font-bold uppercase tracking-[0.15em] text-gray-600" aria-label="Navegación del pie de página">
+          <a href="#reviews" class="hover:text-plasma-orange transition-colors">Reviews</a>
+          <a href="#hardware" class="hover:text-plasma-orange transition-colors">Hardware</a>
+          <a href="#arena" class="hover:text-plasma-orange transition-colors">La Arena</a>
+        </nav>
+      </div>
+      <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-[10px] text-gray-700 uppercase tracking-[0.3em]">Dirección Editorial: Antony Cavero &bull; Ica, Perú &bull; 2026</p>
+        <button id="adminBtn" class="text-gray-800 text-[8px] font-black uppercase hover:text-plasma-orange transition-colors tracking-widest" aria-label="Acceso a consola de administración">Management Console</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollTopBtn" aria-label="Volver arriba">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, increment, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    // ─── Firebase Config ───
+    const firebaseConfig = {
+      apiKey: "AIzaSyCLyrpH_dF-BoJ4YBaWAb-49IGDaCr5EZs",
+      authDomain: "duelodigital-c78f3.firebaseapp.com",
+      projectId: "duelodigital-c78f3",
+      storageBucket: "duelodigital-c78f3.firebasestorage.app",
+      messagingSenderId: "562833200153",
+      appId: "1:562833200153:web:82927a9a6c2b911880c688",
+      measurementId: "G-74K11ZL5DX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    // ─── DOM References ───
+    const loginBtn = document.getElementById('loginBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const adminBtn = document.getElementById('adminBtn');
+    const adminPanel = document.getElementById('adminPanel');
+    const duelForm = document.getElementById('duelForm');
+    const arenaGrid = document.getElementById('arena-grid');
+    const arenaSkeleton = document.getElementById('arena-skeleton');
+    const arenaEmpty = document.getElementById('arena-empty');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    // ─── Utility: Sanitize HTML ───
+    function esc(str) {
+      const div = document.createElement('div');
+      div.textContent = str || '';
+      return div.innerHTML;
+    }
+
+    // ─── Toast Notifications ───
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type} animate-toast-in`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.remove('animate-toast-in');
+        toast.classList.add('animate-toast-out');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // ─── Mobile Menu ───
+    let mobileMenuOpen = false;
+    hamburgerBtn.addEventListener('click', () => {
+      mobileMenuOpen = !mobileMenuOpen;
+      mobileMenu.classList.toggle('open', mobileMenuOpen);
+      hamburgerBtn.setAttribute('aria-expanded', mobileMenuOpen);
+
+      const top = document.getElementById('ham-top');
+      const mid = document.getElementById('ham-mid');
+      const bot = document.getElementById('ham-bot');
+
+      if (mobileMenuOpen) {
+        top.style.transform = 'rotate(45deg) translate(3px, 3px)';
+        mid.style.opacity = '0';
+        bot.style.transform = 'rotate(-45deg) translate(3px, -3px)';
+        bot.style.width = '20px';
+      } else {
+        top.style.transform = '';
+        mid.style.opacity = '';
+        bot.style.transform = '';
+        bot.style.width = '';
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenuOpen = false;
+        mobileMenu.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+        document.getElementById('ham-top').style.transform = '';
+        document.getElementById('ham-mid').style.opacity = '';
+        document.getElementById('ham-bot').style.transform = '';
+        document.getElementById('ham-bot').style.width = '';
+      });
+    });
+
+    // ─── Scroll to Top ───
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 500);
+    }, { passive: true });
+
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ─── Auth ───
+    async function handleLogin() {
+      try {
+        await signInWithPopup(auth, provider);
+        showToast('Sesión iniciada correctamente', 'success');
+      } catch (err) {
+        if (err.code !== 'auth/popup-closed-by-user') {
+          showToast('Error al iniciar sesión', 'error');
+          console.error('Auth error:', err);
         }
-        cargarMenu();
-    </script>
+      }
+    }
+
+    loginBtn.addEventListener('click', handleLogin);
+    adminBtn.addEventListener('click', handleLogin);
+
+    logoutBtn.addEventListener('click', async () => {
+      try {
+        await signOut(auth);
+        showToast('Sesión cerrada', 'info');
+        setTimeout(() => location.reload(), 500);
+      } catch (err) {
+        showToast('Error al cerrar sesión', 'error');
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        loginBtn.textContent = user.displayName ? user.displayName.split(' ')[0].toUpperCase() : 'USUARIO';
+        logoutBtn.classList.remove('hidden');
+
+        try {
+          const userRef = doc(db, "usuarios", user.uid);
+          const userSnap = await getDoc(userRef);
+          if (userSnap.exists() && userSnap.data().isAdmin) {
+            adminPanel.classList.remove('hidden');
+            adminBtn.textContent = "PANEL DESBLOQUEADO";
+          }
+        } catch (err) {
+          console.error('Error checking admin status:', err);
+        }
+      } else {
+        loginBtn.textContent = "ACCESO COMUNIDAD";
+        logoutBtn.classList.add('hidden');
+        adminPanel.classList.add('hidden');
+        adminBtn.textContent = "Management Console";
+      }
+    });
+
+    // ─── Admin: Add Duel ───
+    duelForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const titleInput = document.getElementById('duel-title');
+      const p1Input = document.getElementById('p1-name');
+      const p2Input = document.getElementById('p2-name');
+      const submitBtn = document.getElementById('addDuel');
+
+      const title = titleInput.value.trim();
+      const p1 = p1Input.value.trim();
+      const p2 = p2Input.value.trim();
+
+      if (!title || !p1 || !p2) {
+        showToast('Completa todos los campos', 'error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'PUBLICANDO...';
+
+      try {
+        await addDoc(collection(db, "duels"), {
+          title,
+          p1,
+          p2,
+          p1_votes: 0,
+          p2_votes: 0,
+          createdAt: new Date(),
+          createdBy: auth.currentUser?.uid || 'unknown'
+        });
+
+        titleInput.value = '';
+        p1Input.value = '';
+        p2Input.value = '';
+        showToast('Duelo publicado exitosamente', 'success');
+      } catch (err) {
+        showToast('Error al publicar el duelo', 'error');
+        console.error('Add duel error:', err);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'PUBLICAR CONFRONTACIÓN';
+      }
+    });
+
+    // ─── Arena: Render Duels ───
+    function renderDuel(docSnap) {
+      const d = docSnap.data();
+      const id = docSnap.id;
+      const total = (d.p1_votes || 0) + (d.p2_votes || 0);
+      const p1Pct = total > 0 ? Math.round(((d.p1_votes || 0) / total) * 100) : 50;
+      const p2Pct = total > 0 ? 100 - p1Pct : 50;
+
+      const card = document.createElement('div');
+      card.className = 'glass-card overflow-hidden';
+      card.innerHTML = `
+        <h3 class="font-black p-5 text-[11px] tracking-[0.2em] uppercase text-center border-b border-white/5 bg-white/[0.02] text-gray-300">${esc(d.title)}</h3>
+        <div class="p-8 md:p-10">
+          <div class="flex gap-6 md:gap-10 items-center justify-between mb-6">
+            <button data-duel-id="${esc(id)}" data-field="p1_votes" class="vote-btn group text-center flex-1 p-3 rounded-lg hover:bg-white/[0.02] transition-colors">
+              <span class="block text-[9px] font-black text-gray-500 group-hover:text-plasma-orange mb-2 uppercase tracking-widest transition-colors">${esc(d.p1)}</span>
+              <span class="block text-4xl md:text-5xl font-black text-white group-hover:text-plasma-orange transition-colors">${d.p1_votes || 0}</span>
+              <span class="block text-[10px] font-bold text-gray-600 mt-1">${p1Pct}%</span>
+            </button>
+            <div class="flex flex-col items-center gap-1 shrink-0">
+              <span class="text-plasma-orange font-black text-sm tracking-wider">VS</span>
+              <span class="text-[9px] text-gray-700 font-bold">${total} votos</span>
+            </div>
+            <button data-duel-id="${esc(id)}" data-field="p2_votes" class="vote-btn group text-center flex-1 p-3 rounded-lg hover:bg-white/[0.02] transition-colors">
+              <span class="block text-[9px] font-black text-gray-500 group-hover:text-plasma-orange mb-2 uppercase tracking-widest transition-colors">${esc(d.p2)}</span>
+              <span class="block text-4xl md:text-5xl font-black text-white group-hover:text-plasma-orange transition-colors">${d.p2_votes || 0}</span>
+              <span class="block text-[10px] font-bold text-gray-600 mt-1">${p2Pct}%</span>
+            </button>
+          </div>
+          <div class="flex gap-1 rounded overflow-hidden">
+            <div class="vote-bar flex-1"><div class="vote-bar-fill" style="width: ${p1Pct}%"></div></div>
+            <div class="vote-bar flex-1"><div class="vote-bar-fill" style="width: ${p2Pct}%; background: linear-gradient(90deg, #ff8533, #ff4d00);"></div></div>
+          </div>
+        </div>`;
+
+      return card;
+    }
+
+    // ─── Arena: Real-time Listener ───
+    onSnapshot(collection(db, "duels"), (snapshot) => {
+      arenaSkeleton.classList.add('hidden');
+
+      if (snapshot.empty) {
+        arenaGrid.classList.add('hidden');
+        arenaEmpty.classList.remove('hidden');
+        return;
+      }
+
+      arenaEmpty.classList.add('hidden');
+      arenaGrid.classList.remove('hidden');
+      arenaGrid.innerHTML = '';
+
+      snapshot.forEach(docSnap => {
+        arenaGrid.appendChild(renderDuel(docSnap));
+      });
+
+      // Attach vote handlers
+      arenaGrid.querySelectorAll('.vote-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const duelId = btn.dataset.duelId;
+          const field = btn.dataset.field;
+          handleVote(duelId, field);
+        });
+      });
+    }, (err) => {
+      console.error('Firestore snapshot error:', err);
+      arenaSkeleton.classList.add('hidden');
+      arenaEmpty.classList.remove('hidden');
+    });
+
+    // ─── Vote Handler ───
+    async function handleVote(duelId, field) {
+      const user = auth.currentUser;
+      if (!user) {
+        showToast('Inicia sesión para votar', 'info');
+        handleLogin();
+        return;
+      }
+
+      // Check if user already voted on this duel
+      const voteRef = doc(db, "duels", duelId, "votes", user.uid);
+      try {
+        const voteSnap = await getDoc(voteRef);
+        if (voteSnap.exists()) {
+          showToast('Ya votaste en este duelo', 'error');
+          return;
+        }
+
+        await updateDoc(doc(db, "duels", duelId), { [field]: increment(1) });
+        await setDoc(voteRef, { votedAt: new Date(), field });
+        showToast('Voto registrado', 'success');
+      } catch (err) {
+        showToast('Error al votar', 'error');
+        console.error('Vote error:', err);
+      }
+    }
+  </script>
 </body>
 </html>
